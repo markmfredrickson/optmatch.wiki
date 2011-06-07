@@ -6,7 +6,11 @@ The first step of matching is creating a representation of the distances between
 
 ### Classes
 
-The `matrix` class already exists. For sparse matrices, we can use the SparseM package, though we may need to treat infinite entires as zero for the purposes of compressing the matrix. Real zero values could be replaced with machine tolerance values. As an alternative to the SparseM package, we could create a "canonical" representation of the matching problem that is a 3 column data.frame. Column one is the control name, column two is the treatment name, and column three is the distance. This is potentially slightly more verbose than the SparseM representation, but would scale up better than a dense matrix for large, sparse problems. It would be more of a headache to work with when doing addition (e.g. have to look up the control and treatment id). This representation is what I am using for the output value of `prepareMatching` (see below).
+The `matrix` class already exists. 
+
+For sparse matrices, we can use the SparseM and/or package, though we may need to treat infinite entires as zero for the purposes of compressing the matrix. Real zero values could be replaced with machine tolerance values. As an alternative to a sparse matrix, we could create a "canonical" representation of the matching problem that is a 3 column data.frame. Column one is the control name, column two is the treatment name, and column three is the distance. This is potentially slightly more verbose than the SparseM representation, but would scale up better than a dense matrix for large, sparse problems. It would be more of a headache to work with when doing addition (e.g. have to look up the control and treatment id). This representation is what I am using for the output value of `prepareMatching` (see below).
+
+It seems like good politics and would be beneficial to our users to support both SparseM and Matrix. We are not doing very heavy matrix algebra, so we can probably write common methods for both packages, perhaps abstracting over a few of the details. At a minimum, it does not appear that SparseM supports row/column names, while Matrix does. These names are nice to have for later joining of the matching to the original data.
 
 The S3 style `optmatch.dlist` class could be replaced by an S4 class that descends from `list` or `namedList`. 
 
