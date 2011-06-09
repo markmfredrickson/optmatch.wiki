@@ -31,14 +31,20 @@ The Fortran code that performs the network flow algorithm takes as a list of nod
 #### Combining distances
 
 These objects should be combinable within and across concrete types using cbind, rbind, etc. So far, we mostly have questions.
+
 1. To what degree can this be done with coercion from one format to another? We do not want to insatiate potentially large sparse representations.
 2. When do we want to treat missing entries as infinite and when do we want to throw errors?
+
+Both matrix and matrix.csr support cbind and rbind within the same class. Trying to bind the two classes, however, fails. 
 
 #### Calipers and arithmetic 
 
 Again, more questions than answers so far. 
+
 1. Like the combining methods, how do we work across classes? 
 2. Can we use dispatch on both arguments to make the code cleaner? E.g. if one argument is sparse (either the first or second), we want to be careful about expanding the data.
+
+Adding a finite matrix and a matrix.csr is successful. However, matrices with infinite entries fail. We could overcome this issue by turning all infinite entires to zero and adding. This of course begs the next question, how to make zeroness sticky -- that is 1 + 0 = 0, for the purposes of the SparseM matrix. We would need to use the original infinite entries in both the matrices to create a flag of values to remove.
 
 #### Summaries and statistics
 
