@@ -2,15 +2,13 @@ This document attempts to list some of the places where we want to solidify conv
 
 ## Distance Specifications
 
-The first step of bipartite matching is creating a representation of the distances between treatment and control units. The canonical representation in the literature is a control by treatment matrix of entires, some of which may have infinite value representing unmatchable pairs. We might replace that matrix by a sparse representation where only finite entries are stored. If we consider the problem as a network with edges weighted by distance, we might break the problem into connected components, each of which is one of the matrix representations. The question arises how to handle all of these representations with an eye towards efficiency of space and computation.
+The first step of bipartite matching is creating a representation of the distances between treatment and control units. The canonical representation in the literature is a control by treatment matrix of entries, some of which may have infinite value representing unmatchable pairs. We might replace that matrix by a sparse representation where only finite entries are stored. If we consider the problem as a network with edges weighted by distance, we might break the problem into connected components, each of which is one of the matrix representations. The question arises how to handle all of these representations with an eye towards efficiency of space and computation.
 
 ### Classes
 
-The `matrix` class already exists. 
+The `matrix` class already exists. For sparse representations we could in principle use classes from the SparseM or Matrix packages; however, our running impression is that their orientations are different enough from ours that it would be better to create our own class or classes.  (We are not doing very heavy matrix algebra. It does not appear that SparseM supports row/column names, while Matrix does. These names are nice to have for later joining of the matching to the original data.)
 
-For sparse matrices, we can use the SparseM and/or package, though we may need to treat infinite entires as zero for the purposes of compressing the matrix. Real zero values could be replaced with machine tolerance values. As an alternative to a sparse matrix, we could create a "canonical" representation of the matching problem that is a 3 column data.frame. Column one is the control name, column two is the treatment name, and column three is the distance. This is potentially slightly more verbose than the SparseM representation, but would scale up better than a dense matrix for large, sparse problems. It would be more of a headache to work with when doing addition (e.g. have to look up the control and treatment id). This representation is what I am using for the output value of `prepareMatching` (see below).
-
-It seems like good politics and would be beneficial to our users to support both SparseM and Matrix. We are not doing very heavy matrix algebra, so we can probably write common methods for both packages, perhaps abstracting over a few of the details. At a minimum, it does not appear that SparseM supports row/column names, while Matrix does. These names are nice to have for later joining of the matching to the original data.
+At present (14 June 2011), our plan is to mimic the basics of SparseM's csr structure to in effect represent matching prohibitions and discrepancies in a 3 column data.frame: Column one is the control name, column two is the treatment name, and column three is the distance. This is potentially slightly more verbose than the SparseM representation, but would scale up better than a dense matrix for large, sparse problems. It would be more of a headache to work with when doing addition (e.g. have to look up the control and treatment id). This representation is what I am using for the output value of `prepareMatching` (see below).
 
 The S3 style `optmatch.dlist` class could be replaced by an S4 class that descends from `list` or `namedList`. 
 
@@ -32,7 +30,7 @@ The Fortran code that performs the network flow algorithm takes as a list of nod
 
 These objects should be combinable within and across concrete types using cbind, rbind, etc. So far, we mostly have questions.
 
-1. To what degree can this be done with coercion from one format to another? We do not want to insatiate potentially large sparse representations.
+1. To what degree can this be done with coercion from one format to another? We do not want to instantiate potentially large sparse representations.
 2. When do we want to treat missing entries as infinite and when do we want to throw errors?
 
 Both matrix and matrix.csr support cbind and rbind within the same class. Trying to bind the two classes, however, fails. 
