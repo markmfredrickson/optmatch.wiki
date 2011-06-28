@@ -23,47 +23,12 @@ For sparse representations we could in principle use classes from the SparseM or
 
 The S3 `optmatch.dlist` class has been deprecated. 
 
-### Class Unions
+### DistanceSpecifcation
 
-One interesting tool at our disposal is R's "class union" (see Chambers (2008) chapter 9 for more details). A class union would allow us to mark any data type as a "DistanceSpecification," that is one of the representations above. From what I can tell, this is mostly useful composing a DistanceSpecification into another S4 object. Any of the allowable representations would could be put in the slot. The exact code might look something like (using the old S3 class name):
+`DistanceSpecification` is a "class union" (see Chambers (2008) chapter 9 for more details). This union formalizes the fact that either a `matrix` or `InfinitySparseMatrix` can serve as a distance specification. This class union acts like a normal class and can serve as the indicator for dispatch for methods or as a slot in an S4 object. If a class is part of the union, it must also support the following operations.
 
-`setClassUnion("DistanceSpecification", c("matrix", "matrix.csr", "optmatch.dlist")`
+- `prepareMatching(x)` turns a distance specification into a "canonical matching form." While not a formal class, the canonical form is a `data.frame` with 3 columns: `control`, `treatment`, `distance`. 
 
-### Methods
-
-To my knowledge, R has no concept similar to Java's interfaces or Clojure's protocols: sets of methods that implementing objects are required to have. We will have to reply on testing to make sure that all methods for the various distance specifications above are implemented for each concrete type. Where possible, we may be able to write generic methods that refer to the class union.
-
-#### Preparing for matching
-
-The Fortran code that performs the network flow algorithm takes as a list of nodes and list of edges as inputs. Right now, that activity is hard coded in `fmatch()`. I purpose a method `prepareMatching` for each of the supported types that returns these lists. Checking these lists for correctness will still be the responsibility of the original fmatch function. The current fmatch function is most of the implementation of `prepareMatching.matrix`. 
-
-#### Combining distances
-
-These objects should be combinable within and across concrete types using cbind, rbind, etc. So far, we mostly have questions.
-
-1. To what degree can this be done with coercion from one format to another? We do not want to instantiate potentially large sparse representations.
-2. When do we want to treat missing entries as infinite and when do we want to throw errors?
-
-Both matrix and matrix.csr support cbind and rbind within the same class. Trying to bind the two classes, however, fails. 
-
-#### Calipers and arithmetic 
-
-Again, more questions than answers so far. 
-
-1. Like the combining methods, how do we work across classes? 
-2. Can we use dispatch on both arguments to make the code cleaner? E.g. if one argument is sparse (either the first or second), we want to be careful about expanding the data.
-
-Adding a finite matrix and a matrix.csr is successful. However, matrices with infinite entries fail. We could overcome this issue by turning all infinite entires to zero and adding. This of course begs the next question, how to make zeroness sticky -- that is 1 + 0 = 0, for the purposes of the sparse matrix. We would need to use the original infinite entries in both the matrices to create a flag of values to remove.
-
-For calipers, we could replace the + notation with * notation. e.g. dist1 * caliper(...). If the caliper returned a 0/1 matrix of valid entries, the operation would be successful. This would probably require changing the handling of non-matches for all representations. Plain matrices would also have to represent non-matches as zero (e.g. if dist1 above was a large but dense matrix)
-
-#### Summaries and statistics
-
-Any functions that express summary information should turned into generic functions with methods for the different types. 
-
-### Lazy Evaluation
-
-Can we use lazy evaluation and short circuiting to avoid computing distances that are later removed by a caliper? For example, if a caliper sets an entry to infinity based on an exact matching requirement, can we avoid spending computations on computing distances that will eventually be turned into infinity?
 
 ## Matches
 
