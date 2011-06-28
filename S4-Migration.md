@@ -29,7 +29,29 @@ The S3 `optmatch.dlist` class has been deprecated.
 
 - `prepareMatching(x)` turns a distance specification into a "canonical matching form." While not a formal class, the canonical form is a `data.frame` with 3 columns: `control`, `treatment`, `distance`. 
 
-
 ## Matches
 
 Matches are currently a S3 style factor class with some required attributes. We should make this more formal with an S4 definition that has slots for the old attributes.
+
+## New Functions
+
+### exactMatch
+
+`exactMatch` is a generic function for producing `InfinitySparseMatrix` objects representing stratified or exact matches. There are currently two methods.
+
+- `exactMatch(B, Z)` where `B` is a factor and `Z` is a two level treatment indicator. `B` and `Z` must be the same length. Treatment-control pairs that have the same level in B receive a zero in the resulting matrix, otherwise the pair gets an infinite entry.
+- `exactMatch(Z ~ B, [data = a.data.frame])`. Like the previous example, except that it uses a formula specification and an optional `data.frame` that contains the vectors `Z` and `B`. Formulas of the form `Z ~ B1 + B2 + B3 ...` stratify on the _interaction_ of all the blocking factors.
+
+The results of `exactMatch` can be added to an existing distance specification or used as the `mask` argument to `mdist` (see below for more details).
+
+## Deprecated Functions and API changes
+
+### mdist: mask replaces structure.fmla
+
+The `mdist` function formerly took an argument `structure.fmla` that allowed creating distances stratified by blocking factors. This argument has been replaced in favor of a new format `mdist(..., mask = aInfinitySparseMatrix)`. This allows more flexible limits on allowed matched differences: `mdist(..., mask = caliper(....)`. The old behavior of `mdist(..., data = my.data, structure.fmla = Z ~ B)` is equivalent to `mdist(..., mask = exactMatch(Z ~ B, data = my.data))`. 
+
+
+### The optmatch.dlist class
+
+This class has been deprecated in favor of the `InfinitySparseMatrix` class. Users should not notice a difference if they do not manipulate the objects directly. `mdist` and `caliper`, as well as the matching functions, have been updated to work with the new objects directly.
+
