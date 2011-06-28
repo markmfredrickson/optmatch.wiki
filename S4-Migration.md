@@ -4,13 +4,24 @@ This document attempts to list some of the places where we want to solidify conv
 
 The first step of bipartite matching is creating a representation of the distances between treatment and control units. The canonical representation in the literature is a control by treatment matrix of entries, some of which may have infinite value representing unmatchable pairs. We might replace that matrix by a sparse representation where only finite entries are stored. If we consider the problem as a network with edges weighted by distance, we might break the problem into connected components, each of which is one of the matrix representations. The question arises how to handle all of these representations with an eye towards efficiency of space and computation.
 
-### Classes
+### Distance matrices
 
-The `matrix` class already exists. For sparse representations we could in principle use classes from the SparseM or Matrix packages; however, our running impression is that their orientations are different enough from ours that it would be better to create our own class or classes.  (We are not doing very heavy matrix algebra. It does not appear that SparseM supports row/column names, while Matrix does. These names are nice to have for later joining of the matching to the original data.)
+The `matrix` class already exists and is used throughout Optmatch. Finite entries indicate distance, infinite entries indicate non-matchable pairs. For small or dense problems (i.e. most entries are finite), it is hard to improve upon the basic matrix class.
 
-At present (14 June 2011), our plan is to mimic the basics of SparseM's csr structure to in effect represent matching prohibitions and discrepancies in a 3 column data.frame: Column one is the control name, column two is the treatment name, and column three is the distance. This is potentially slightly more verbose than the SparseM representation, but would scale up better than a dense matrix for large, sparse problems. It would be more of a headache to work with when doing addition (e.g. have to look up the control and treatment id). This representation is what I am using for the output value of `prepareMatching` (see below).
+For more sparse problems (for example, stratifying on one or more blocking factors), a sparser representation is called for. The new S4 class `InfinitySparseMatrix` represents these problems, and is the default return type from functions that create sparse descriptions (e.g. `caliper`). The class does not support matrix algebra found in the `SparseM` or `Matrix` packages, but we suspect this will not be readily needed by people creating distance matrices. It does support methods for manipulation such as `subset`, `cbind`, `rbind`, `t`, and element-wise arithmetic. Coercion to and from matrices is also supported via `as.InfinitySparseMatrix` and `as.matrix`, respectively. These matrices support row and column names. Joining operations give precedence to names, such that two ISMs with the same row names in different order will create the appropriate `cbind`ed matrix. The class inherits from `numeric` so scalar operations work on the finite entires, as do functions like `mean` and `sum` that process vectors.
 
-The S3 style `optmatch.dlist` class could be replaced by an S4 class that descends from `list` or `namedList`. 
+While subject to change, the internal representation of the ISM class is composed of the following slots:
+
+- `.Data` holds the finite entries. This is accessed by default for scalar operations, e.g. `2 * x`.
+- `cols` is a vector of column ids the same length as `.Data`
+- `rows` likewise for row ids. Between `cols` and `rows`, we know the location of each item in `.Data`
+- `rownames` holds the names of the rows (optional)
+- `colnames` holds the names of the columns (optional)
+- `dimension` is a two element list of the number of rows and columns. Usually set automatically during creation.
+
+For sparse representations we could in principle use classes from the SparseM or Matrix packages; however, our running impression is that their orientations are different enough from ours that it would be better to create our own class or classes.  (We are not doing very heavy matrix algebra. It does not appear that SparseM supports row/column names, while Matrix does. These names are nice to have for later joining of the matching to the original data.)
+
+The S3 `optmatch.dlist` class has been deprecated. 
 
 ### Class Unions
 
