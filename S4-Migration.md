@@ -55,6 +55,6 @@ The `mdist` function formerly took an argument `structure.fmla` that allowed cre
 
 This class has been deprecated in favor of the `InfinitySparseMatrix` class. Users should not notice a difference if they do not manipulate the objects directly. `mdist` and `caliper`, as well as the matching functions, have been updated to work with the new objects directly.
 
-### pscore.dist function deprecated
+### pscore.dist and mahal.dist functions removed
 
-Use the `glm` method for `mdist` instead.
+Use the `glm` method and `formula` methods for `mdist` instead.
