@@ -29,10 +29,6 @@ The S3 `optmatch.dlist` class has been deprecated.
 
 - `prepareMatching(x)` turns a distance specification into a "canonical matching form." While not a formal class, the canonical form is a `data.frame` with 3 columns: `control`, `treatment`, `distance`. 
 
-## Matches
-
-Matches are currently a S3 style factor class with some required attributes. We should make this more formal with an S4 definition that has slots for the old attributes.
-
 ## New Functions
 
 ### exactMatch
