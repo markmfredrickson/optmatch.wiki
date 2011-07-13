@@ -54,3 +54,28 @@ This class has been deprecated in favor of the `InfinitySparseMatrix` class. Use
 ### pscore.dist and mahal.dist functions removed
 
 Use the `glm` method and `formula` methods for `mdist` instead.
+
+### Logic operators
+
+Logical statements of `InfinitySparseMatrix` objects have a slightly different interpretation than `optmatch.dlist` objects. Since the `InfinitySparseMatrix` class descends from a numeric vector, logical operators result in a logical vector (not list of matrices of 1s and 0s as was the case with `optmatch.dlist` objects). Here is an example illustrating the change, from `tests/fullmatch.R`:
+
+#### Old
+
+```R
+data(nuclearplants)
+mhd2 <- mahal.dist(~date+cum.n, nuclearplants, pr~pt)
+fullmatch(mhd2 < 1)
+```
+
+#### New
+
+```R
+data(nuclearplants)
+mhd2 <- mdist(pr ~ date + cum.n, data = nuclearplants, 
+              exclusions = exactMatch(pr ~ pt, data = nuclearplants))
+mhd2[mhd2 < 1] <- 1
+mhd2[mhd2 >= 1] <- 0
+fullmatch(mhd2)
+```
+
+If you are using logical operators, you are strongerly encouraged to consider the `caliper` function instead.
