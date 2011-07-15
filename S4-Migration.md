@@ -79,3 +79,7 @@ fullmatch(mhd2)
 ```
 
 If you are using logical operators, you are strongerly encouraged to consider the `caliper` function instead.
+
+### fullmatch()
+
+The `subclass.indices` argument, formerly marked deprecated, has been removed.
