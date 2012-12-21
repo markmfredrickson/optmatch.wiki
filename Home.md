@@ -7,3 +7,4 @@ A how-to guide on blocking, balance testing, and analysis using RItools and [Opt
 - [[S4 Migration]]
 - [[Package dependencies]]
 - [[How to write your own compute method]] for the formula method of `match_on`
+- [[Constraint use cases]] describing various ways to use `fullmatch` and `pairmatch`
