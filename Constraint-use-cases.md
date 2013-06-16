@@ -8,19 +8,11 @@ Assume the user as roughly equal numbers of treated and control units.
 
 If the user wants 1:1 matched groups, the `pairmatch` function will compute the proper fraction of the treated or control data to drop and the match will likely succeed: `pairmatch(D)`
 
-### 1:1 with some discarded data
-
-If the user wants 1:1 matches, but is willing to give up some portion of the sample size to decrease the average pair distance. In this case, the user will have to use `fullmatch(D, max.controls = 1, min.controls = 1, omit.fraction = ?)` and compute the faction of the control units to drop.
-
-*Suggestion*: provide a function can compute the `omit.fraction` value if every treatment unit is 1:k match (or every control in a k:1 match).
-
 ### Minimum average distance 
 
 The user wants the minimal average distance within groups and is willing to throw away control (or treated units), subject to a minimal sample size level. For example, the user would be willing to throw away up to 1/2 of the observations to get the minimal average distance. The exact number of treated and control units per match can be allowed to vary. 
 
-There is currently no direct way to acheive this goal. The user can start iteratively run `fullmatch` and decrease the `omit.fraction` argument until a suitable maximum is found. However, since this will only drop control units, and the user is willing to drop treated units as well, a second step is required.
-
-*Question for further investigation*: will specifying `min.controls = 1` allow dropping treated units?
+There is currently no direct way to achieve this goal. The user can start iteratively run `fullmatch` and decrease the `omit.fraction` argument until a suitable maximum is found. However, the `mean.control` argument (currently only in fullmatch-recover-infeasibles branch) gives a more direct route.
 
 ## Controls greatly outnumber treated
 
