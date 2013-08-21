@@ -10,9 +10,9 @@ If the user wants 1:1 matched groups, the `pairmatch` function will compute the 
 
 ### Minimum average distance 
 
-The user wants the minimal average distance within groups and is willing to throw away control (or treated units), subject to a minimal sample size level. For example, the user would be willing to throw away up to 1/2 of the observations to get the minimal average distance. The exact number of treated and control units per match can be allowed to vary. 
+The user wants to minimize average distance within groups and is willing to throw away controls, subject to a minimal sample size level. For example, the user would be willing to throw away up to 1/2 of the observations to get the minimal average distance. The exact number of treated and control units per match can be allowed to vary, perhaps without restriction or perhaps within user-given constraints (specified using `min.controls` and/or `max.controls`). 
 
-There is currently no direct way to achieve this goal. The user can start iteratively run `fullmatch` and decrease the `mean.controls` argument until a suitable maximum is found.
+The user may use `fullmatch`, communicating the fraction of the control group desired to be included in some match using either the `omit.fraction` or the `mean.controls` argument.  (Having found the optimum solution in this was, such a user is often well advised to try increasing the fraction of the control group that's included, as this may lead to solutions that are near-optimal, in terms of average matched distance, but which utilize more of the control group, and/or to increase the `min.controls` argument to fullmatch, which tends to increase effective sample size.)
 
 ## Controls greatly outnumber treated
 
