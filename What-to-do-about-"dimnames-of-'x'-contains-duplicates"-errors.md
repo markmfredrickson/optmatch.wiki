@@ -43,3 +43,33 @@ This can be fixed by making the names unique:
 names(badscores) <- make.unique(names(badscores))
 ```
 
+### Missing treatment indicators
+
+When the variable indicating if a unit received treatment or control has a missing value (`NA`), this message can also appear. This tends to happen when distance matrices are created using the `outer` function. Using Optmatch's built-in `match_on` function will often catch this problem earlier in the process with a more suitable error message.
+
+Let's see an example of the error:
+
+```{R}
+badz <- nuclearplants$pr
+badz[1] <- NA
+d.bz <- abs(outer(scores[badz == 1], scores[badz == 0], `-`))
+x <- fullmatch(d.bz, data = prank)
+Error in fullmatch.matrix(d.bz, data = prank) : 
+  dimnames of argument 'x' contain duplicates
+```
+
+This error would have been caught earlier if the `match_on` function was used to create the distance matrix instead of `outer` (when there is no problem with the treatment indicator, these two methods return the same result):
+
+```{R}
+d.bz <- match_on(scores, z = badz)
+Error in toZ(z) : NAs not allowed in treatment indicator.
+```
+
+For either approach, the solution is only build distances on the subset of the data that have valid treatment indicators:
+
+```{R}
+goodz <- badz[!is.na(badz)]
+scores2 <- scores[!is.na(badz)]
+d.gz <- match_on(scores2, z = goodz)
+x <- fullmatch(d.gz, data = scores2)
+```
