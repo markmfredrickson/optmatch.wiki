@@ -5,10 +5,10 @@ A how-to guide on blocking, balance testing, and analysis using RItools and [Opt
 ## Recipes
 
 - [[Matching distances]] incorporating various elements (exact matching, calipers, etc)
+- [[Constraint use cases]] describing various ways to use `fullmatch` and `pairmatch`
 
 ## Development and Planning Documents
 
 - [[S4 Migration]]
 - [[Package dependencies]]
 - [[How to write your own compute method]] for the formula method of `match_on`
-- [[Constraint use cases]] describing various ways to use `fullmatch` and `pairmatch`
