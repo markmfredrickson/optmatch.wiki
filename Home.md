@@ -10,5 +10,6 @@ A how-to guide on blocking, balance testing, and analysis using RItools and [Opt
 ## Development and Planning Documents
 
 - [[S4 Migration]]
+- [[ISM elaborations]]
 - [[Package dependencies]]
 - [[How to write your own compute method]] for the formula method of `match_on`
