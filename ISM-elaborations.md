@@ -6,6 +6,7 @@ Three interrelated ideas:
 
 1.  Create class extension or slot within existing classes to indicate ISMs whose entries are stored in row-major order.
 2.  For ISMs/bISMs with entries in row-major order, instead of storing a rows slot with lots of repeats, eg. `c(1,1,2,2,2,4)`, store an integer vector of length equal to the number of rows in the ISM (stored in `dim` slot) that simply records how many finite entries there are in each row -- `c(2,3,0,1)` for the example just given.  (If you need to regenerate the long form `rows` vector, pass this one as the second argument, "`shortrows`", in `rep(1:theISM@dim[1], shortrows)`.) 
+    - To convert from repeat-version to count-version, `tabulate` will be useful, e.g. `tabulate(theISM@rows, nbins = theISM@dim[1])`. (The use of the `nbins` argument covers cases where the bottom row(s) may be unmatchable.)
 3.  Add structure to the ISM in order to quickly determine whether 2 ISMs have finite entries at the same matrix positions, stored in the same order (so that adding the ISMs is just adding the entries). 
 
 ## More details
