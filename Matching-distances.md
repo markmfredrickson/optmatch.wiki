@@ -17,3 +17,7 @@ If within the calipers you wanted to match on `date` and `age`, rather than just
 ````
 pairs <- pairmatch(casestatus~ date + age, within=dist)
 ````
+
+### Further elaborations
+
+You might also take a look at [Implementing non-standard matching distances](https://github.com/markmfredrickson/optmatch/wiki/Implementing-non-standard-matching-distances)
