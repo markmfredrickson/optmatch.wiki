@@ -1,3 +1,29 @@
+## Arithmetic transformations or combinations of built-in distances
+
+Suppose you wanted squared Mahalanobis distance.  Something like this would give you 
+matching on the ordinary Mahalanobis distance ---
+
+    pairmatch(Z~X1+X2+X3, data = my_data_frame)
+
+--- but there's no built-in method of computing squared Mahalanobis. 
+
+The answer is 
+
+1. separate distance formation from matching (if you haven't done this already), and
+2. square the distance once you've formed it. 
+
+E.g.,
+
+    d1 <- match_on(Z~X1+X2+X3, data = my_data_frame, method = "mahalanobis")
+    pairmatch(d1^2, data=my_data_frame)
+
+Arithmetic operations on pairs of distances are also a thing. You might give added weight to `X1` via
+
+    d0 <- match_on(Z~X1, data = my_data_frame)
+    pairmatch(d1 + .1*d0, data = my_data_frame)
+
+## Distances that can't be assembled from built-in distances by arithmetic operations
+
 Or, how to write your own `compute_` method.
 
 The formula method of the `match_on` generic function provides users a way to specify their matching problems using a standard `R` formula and an optional distance calculation method. For example:
