@@ -40,3 +40,5 @@ If the release site needs to get modified, the following steps can be taken:
 7) Once you are satisfied with the results, you can delete both the [remote branch](https://github.com/markmfredrickson/optmatch/branches) and local branch (`git branch -d <branchname>`). 
 
 Because of the **rrelaxiv** external dependence, the DESCRIPTION file requires the `Remotes: josherrickson/rrelaxiv` line, but it should not be pushed to CRAN. This means we'll need to run this after every release.
+
+This is based upon this [vignette in the pkgdown package](https://github.com/r-lib/pkgdown/blob/main/vignettes/how-to-update-released-site.Rmd). (I can't find a link to the built version of it.)
