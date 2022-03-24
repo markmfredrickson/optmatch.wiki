@@ -17,4 +17,26 @@ Once CRAN accepts the submission:
 7. In DESCRIPTION, append .9001 to the version number.
 8. In DESCRIPTION, re-add `Remotes: josherrickson/rrelaxiv`
 
-To ensure the pkgdown builds properly, follow instructions below to built the release version.
+To ensure the pkgdown site builds properly, follow instructions below to built the release version.
+
+# Building release version of pkgdown site
+
+When pushing to the master branch, the pkgdown workflow will automatically update the pkgdown site, the [development site](https://markmfredrickson.github.io/optmatch/dev) if the version number ends of .900X, and the [release site](https://markmfredrickson.github.io/optmatch) otherwise.
+
+If the release site needs to get modified, the following steps can be taken:
+
+1) Checkout the tag'd commit with the most recent release: `git checkout <commit hash>`.
+2) Convert to a branch with `git switch -C <branchname>`.
+3) Make any required modifications:
+    - Modify any files (e.g. README.md) directly.
+    - You can use `git checkout master -- <list of files>` to pull files from the HEAD of master. 
+    - Ensure that DESCRIPTION has a `Remotes: josherrickson/rrelaxiv` line
+4) Commit any changes and push this new branch to github: `git push -u origin <branchname>`
+5) Re-run the Github Action on the branch.
+    - On Github, goto Actions, choose "pkgdown" on left hand side.
+    - There should be a message "This workflow has a workflow_dispatch event trigger" and next to it a dropdown menu called "Run Workflow".
+    - In this dropdown, choose the branch you just pushed and click "Run Workflow"
+6) Both the "pkgdown" followed by "pages-build-deployment" actions should run without error.
+7) Once you are satisfied with the results, you can delete both the [remote branch](https://github.com/markmfredrickson/optmatch/branches) and local branch (`git branch -d <branchname>`). 
+
+Because of the **rrelaxiv** external dependence, the DESCRIPTION file requires the `Remotes: josherrickson/rrelaxiv` line, but it should not be pushed to CRAN. This means we'll need to run this after every release.
