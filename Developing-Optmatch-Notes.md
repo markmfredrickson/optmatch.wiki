@@ -6,8 +6,8 @@
     - `make check_win`
     - `make check_win_dev`
     - `make check_win_old` 
-    - `check_mac` 
-    - `check_rhub` - this one tends to produce spurious warnings/errors/notes.
+    - `make check_mac` 
+    - `make check_rhub` - this one tends to produce spurious warnings/errors/notes.
 4. Run `devtools::release(args=c('--compact-vignettes=gs+qpdf') )`. The `compact-vignettes` may not be relevant since vignettes were switched to HTML but shouldn't cause any harm.
 5. Go through the series of questions that `release` asks.
 
