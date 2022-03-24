@@ -42,3 +42,5 @@ If the release site needs to get modified, the following steps can be taken:
 Because of the **rrelaxiv** external dependence, the DESCRIPTION file requires the `Remotes: josherrickson/rrelaxiv` line, but it should not be pushed to CRAN. This means we'll need to run this after every release.
 
 This is based upon this [vignette in the pkgdown package](https://github.com/r-lib/pkgdown/blob/main/vignettes/how-to-update-released-site.Rmd). (I can't find a link to the built version of it.)
+
+The fact that pkgdown needs `Remotes:` and CRAN should not have it comes from [https://r-pkgs.org/description.html#nonstandard-dependencies](https://r-pkgs.org/description.html#nonstandard-dependencies).
