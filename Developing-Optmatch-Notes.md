@@ -25,7 +25,7 @@ When pushing to the master branch, the pkgdown workflow will automatically updat
 
 If the release site needs to get modified, the following steps can be taken:
 
-1) Checkout the tag'd commit with the most recent release: `git checkout <commit hash>`.
+1) Checkout the tag'd commit with the most recent release: `git checkout vX.X.X`.
 2) Convert to a branch with `git switch -C <branchname>`.
 3) Make any required modifications:
     - Modify any files (e.g. README.md) directly.
