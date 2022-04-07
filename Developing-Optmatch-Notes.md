@@ -1,4 +1,4 @@
-# Building Optmatch
+# Releasing a new **optmatch** version
 
 1. In DESCRIPTION, increment version number.
 2. In DESCRIPTION, remove `Remotes: josherrickson/rrelaxiv`
