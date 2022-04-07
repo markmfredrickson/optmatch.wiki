@@ -13,7 +13,7 @@
 
 Once CRAN accepts the submission:
 
-6. Place a tag of variety `vX.X.X` on the commit the release is based on.
+6. Place a tag of variety `vX.X.X` on the commit the release is based on. (`git tag vX.X.X`; `git push origin vX.X.X`)
 7. In DESCRIPTION, append .9001 to the version number.
 8. In DESCRIPTION, re-add `Remotes: josherrickson/rrelaxiv`
 
