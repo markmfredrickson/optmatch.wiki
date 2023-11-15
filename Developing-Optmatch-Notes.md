@@ -1,7 +1,7 @@
 # Releasing a new **optmatch** version
 
 1. In DESCRIPTION, increment version number.
-2. In DESCRIPTION, remove `Remotes: josherrickson/rrelaxiv`
+2. In DESCRIPTION, remove `Remotes: josherrickson/rrelaxiv`. (Note that Github Actions will **fail** if this is removed, so don't be surprised!)
 3. Ensure all checks pass
     - `make check_win`
     - `make check_win_dev`
@@ -22,6 +22,8 @@ To ensure the pkgdown site builds properly, follow instructions below to built t
 # Building release version of pkgdown site
 
 When pushing to the master branch, the pkgdown workflow will automatically update the pkgdown site, the [development site](https://markmfredrickson.github.io/optmatch/dev) if the version number ends of .900X, and the [release site](https://markmfredrickson.github.io/optmatch) otherwise.
+
+The master branch site won't be built when `Remotes: josherrickson/rrelaxiv` is removed (as in when packing for release) so we'll have to follow these steps to manually rebuild.
 
 If the release site needs to get modified, the following steps can be taken:
 
