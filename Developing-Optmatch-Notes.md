@@ -1,6 +1,7 @@
 # Releasing a new **optmatch** version
 
 1. In DESCRIPTION, increment version number.
+2. In NEWS, replace beta developement number with new version number.
 2. In DESCRIPTION, remove `Remotes: josherrickson/rrelaxiv`. (Note that Github Actions will **fail** if this is removed, so don't be surprised!)
 3. Ensure all checks pass
     - `make check_win`
@@ -13,7 +14,7 @@
 
 Once CRAN accepts the submission:
 
-6. Place a tag of variety `vX.X.X` on the commit the release is based on. (`git tag vX.X.X`; `git push origin vX.X.X`)
+7. Place a tag of variety `vX.X.X` on the commit the release is based on. (`git tag vX.X.X`; `git push origin vX.X.X`)
 7. In DESCRIPTION, append .9001 to the version number.
 8. In DESCRIPTION, re-add `Remotes: josherrickson/rrelaxiv`
 
