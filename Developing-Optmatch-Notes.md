@@ -1,7 +1,7 @@
 # Releasing a new **optmatch** version
 
 1. In DESCRIPTION, increment version number.
-2. In NEWS, replace beta developement number with new version number.
+2. In NEWS, replace beta development number with new version number.
 2. In DESCRIPTION, remove `Remotes: josherrickson/rrelaxiv`. (Note that Github Actions will **fail** if this is removed, so don't be surprised!)
 3. Ensure all checks pass
     - `make check_win`
@@ -9,6 +9,7 @@
     - `make check_win_old` 
     - `make check_mac` 
     - `make check_rhub` - this one tends to produce spurious warnings/errors/notes.
+4. Update cran-comments.Rmd as necessary, especially commenting on any warnings/notes that remain.
 4. Run `devtools::release(args=c('--compact-vignettes=gs+qpdf') )`. The `compact-vignettes` may not be relevant since vignettes were switched to HTML but shouldn't cause any harm.
 5. Go through the series of questions that `release` asks.
 
